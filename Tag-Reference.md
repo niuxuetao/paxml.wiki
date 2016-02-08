@@ -46,7 +46,7 @@ Example 2, advanced mode:
 <!-- if the server responds with code 503, then the "rsp.code" will be 503.-->
 <assert expected="503" actual="${rsp.code}" />
 
-<!-- if the server responds with the xml string as below, 
+<!-- if the server has no error and responds with the xml string as below, 
  then the "rsp.body" will contain the parsed xml:
 <user>
   <firstName>John</firstName>
@@ -54,7 +54,8 @@ Example 2, advanced mode:
 </user>
 -->
 
-<!-- so that the following assertion will work -->
+<!-- so that the following assertions will work -->
 <assert expected="John Carter" 
   actual="${rsp.body.user.firstName} ${rsp.body.user.lastName}"/>
+<assert expected="200" actual="${rsp.code}"/>
 ```
