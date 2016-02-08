@@ -112,3 +112,30 @@ For example:
 -->
 <print><toJson value="${myUser}"/></print>
 ```
+## `<fromXml>`
+This parses xml string into Paxml data structure.
+
+Parameters:
+* **value**: the xml string
+* **ignoreRootTag** (defaults to false): false to use the xml root tag name as the root part of the resulting data structure, true to not include it.
+
+For example:
+```
+<literal id="myXml"><root><sub>1</sub></root></literal>
+
+<!-- the following will print the parsed data structure as JSON:
+{
+  "sub":"1"
+}
+-->
+<print><toJson><fromXml value="${myXml}" ignoreRootTag="true" /></toJson></print>
+
+<!-- the following will print the parsed data structure as JSON:
+{
+  "root":{
+    "sub":"1"
+  }
+}
+-->
+<print><toJson><fromXml value="${myXml}" /></toJson></print>
+```
