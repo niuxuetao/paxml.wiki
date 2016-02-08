@@ -51,5 +51,6 @@ Example 2, advanced mode:
 </user>
 -->
 <!-- so that the following assertion will work -->
-<assert expected="John Carter" actual="${rsp.body.user.firstName} ${rsp.body.user.lastName}"/>
+<assert expected="John Carter" 
+  actual="${rsp.body.user.firstName} ${rsp.body.user.lastName}"/>
 ```
