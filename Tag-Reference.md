@@ -83,12 +83,12 @@ Example 1:
 ```
 Example 2:
 ```
-<print><toXml value="${util.list(1,2,3)}" rootListItemTag="num" rootTag="myList" /></print>
+<print><toXml value="${util.list(1,2,3)}" rootListItemTag="num" rootTag="list" /></print>
 <!-- the above will print:
-<myList>
+<list>
   <num>1</num>
   <num>2</num>
   <num>3</num>
-</myList>
+</list>
 -->
 ```
