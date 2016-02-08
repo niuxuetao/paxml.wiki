@@ -29,7 +29,8 @@ Example:
     <field2>200</field2>
   </value>
 </rest>
-<!-- if the server responses with the this json object {"name":"my name", "age":18}, then rsp.name refers to "my name" and rsp.age refers to 18 -->
+<!-- if the server responses with the this json object {"name":"my name", "age":18}, 
+then rsp.name refers to "my name" and rsp.age refers to 18 -->
 <assert expected="my name" actual="${rsp.name}"/> 
 <assert expected="18" actual="${rsp.age}"/>
 ```
