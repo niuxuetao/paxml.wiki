@@ -1,1 +1,16 @@
-Welcome to the paxml wiki!
+Welcome to the Paxml wiki!
+
+To use this project as maven dependency:
+
+```
+<dependency>
+	<groupId>org.paxml</groupId>
+	<artifactId>paxml-all</artifactId>
+	<version>2.0.2</version>
+</dependency>
+```
+
+To use the executable directly:
+* Download the latest release (zip or tar.gz file) and unpack the file.
+* Set system environment variable PAXML_HOME to the folder that contains paxml.sh and paxml.bat
+* Add PAXML_HOME into PATH enironment variable so that the `paxml` command is available from any location
