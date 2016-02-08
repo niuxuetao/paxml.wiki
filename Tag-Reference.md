@@ -1,19 +1,18 @@
-## ```<rest>```
+## `<rest>`
 
 This acts as a RESTful client to talk to a REST-compliant server.
 
 Parameters:
-
 * **target**: the url of the REST service
 * **method** (defaults to "get"): the method of the REST service that is supported by the server, could be get/post/delete/put
 * **headers** : set any custom headers with a map
-* **contentType**: the "Content-Type" header in the request, defaults to "application/json". This value will overrule the "Content-Type" value set in "headers" parameter if any.
-* **value**: the request body. If it is Paxml data structure, then this tag will automatically serialize the data structure into either xml or json depending on the contentType parameter.
-* **xmlRootTag**: in case automatic request xml serialization happens, the the root tag of the xml request body. Defaults to "request".
+* **contentType** (defaults to "application/json"): the "Content-Type" header in the request. This value will overrule the "Content-Type" value set in "headers" parameter if any.
+* **value**: the request body. If it is Paxml data structure, then this tag will automatically use the xml or json string representation depending on the contentType parameter.
+* **xmlRootTag** (defaults to "request"): in case automatic request xml serialization happens, the the root tag of the xml request body..
 * **xmlRootListItemTag**: in case automatic request xml serialization happens, and the data structure is a list, this determines the list item tag name in the xml.
 * **username**: the username of HTTP-basic-auth
 * **password**: the password of HTTP-basic-auth
-* **simple** (defaults to true): runs in simple (true) more or in advanced (false) mode. Simple mode means any 4xx or 5xx HTTP response code from server will cause runtime exception hence terminate execution, and the result of running this tag is the response body. Advanced mode means any HTTP response code will not break the execution, and the result of running this tag is a complex structure which contains peoperties: ```.code``` (being the response code), ```.headers``` (being the response headers map), ```.body``` (being the response body).
+* **simple** (defaults to true): runs in simple (true) more or in advanced (false) mode. Simple mode means any 4xx or 5xx HTTP response code from server will cause runtime exception hence terminate execution, and the result of running this tag is the response body. Advanced mode means any HTTP response code will not break the execution, and the result of running this tag is a complex structure which contains peoperties: `.code` (being the response code), `.headers` (being the response headers map), `.body` (being the response body).
 * **parseResponse** (defaults to true): true to parse response body into Paxml data structure, false to leave the response body as string.
 
 Example 1, simple mode:
@@ -59,4 +58,37 @@ Example 2, advanced mode:
 <assert expected="John Carter" 
   actual="${rsp.body.user.firstName} ${rsp.body.user.lastName}"/>
 <assert expected="200" actual="${rsp.code}"/>
+```
+
+## `<toXml>`
+This creates xml string representation from a given data structure.
+
+Parameters:
+* **value**: the data structure to get xml string from
+* **rootTag**: the root tag of the resulting xml. If not given, this defaults to the data structure tag name. If the data structure has no tag name (meaning it is not created from Paxml data structure), then "xml-fragment" is used by default. 
+* **rootListItemTag** (defaults to "item"): in case the "value" parameter refers to a list structure, this specifies the tag name of the list items
+
+Example 1:
+```
+<bankUser id="d1" role="admin">
+  <name>username1</name>
+  <birthdate year="1991" month="10" date="1" />
+</bankUser>
+<print><toXml value="${d1}"/></print>
+<!-- the above will print:
+<bankUser role="admin">
+  <name>username1</name>
+  <birthdate year="1991" month="10" date="1" />
+</bankUser> -->
+```
+Example 2:
+```
+<print><toXml value="${util.list(1,2,3)}" rootListItemTag="num" /></print>
+<!-- the above will print:
+<xml-fragment>
+  <num>1</num>
+  <num>2</num>
+  <num>3</num>
+</xml-fragment>
+-->
 ```
