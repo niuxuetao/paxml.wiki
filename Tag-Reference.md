@@ -165,5 +165,6 @@ Example:
   <stock name="stock1" price="12.21"/>
   <stock name="stock2" price="53.17"/>
 </data>
+<!-- the following assertion will work because the two structures are the same -->
 <assert expected="${expectedData}"  actual="${parsedData}"/>
 ```
