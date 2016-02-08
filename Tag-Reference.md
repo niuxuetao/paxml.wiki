@@ -92,3 +92,23 @@ Example 2:
 </myList>
 -->
 ```
+## `<toJson>`
+This creates JSON string from a given data structure.
+
+Parameters:
+* **value** : the data structure to get create JSON string from.
+
+For example:
+```
+<data id="myUser">
+  <firstName>John</firstName>
+  <lastName>Smith</lastName>
+</data>
+<!-- the following tag will print:
+{
+  "firstName":"John",
+  "lastName":"Smith"
+}
+-->
+<print><toJson value="${myData}"/></print>
+```
