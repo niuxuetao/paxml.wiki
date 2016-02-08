@@ -74,21 +74,21 @@ Example 1:
   <name>username1</name>
   <birthdate year="1991" month="10" date="1" />
 </bankUser>
-<print><toXml value="${d1}"/></print>
+<print><toXml value="${d1}" rootTag="x"/></print>
 <!-- the above will print:
-<bankUser role="admin">
+<x role="admin">
   <name>username1</name>
   <birthdate year="1991" month="10" date="1" />
-</bankUser> -->
+</x> -->
 ```
 Example 2:
 ```
-<print><toXml value="${util.list(1,2,3)}" rootListItemTag="num" /></print>
+<print><toXml value="${util.list(1,2,3)}" rootListItemTag="num" rootTag="myList" /></print>
 <!-- the above will print:
-<xml-fragment>
+<myList>
   <num>1</num>
   <num>2</num>
   <num>3</num>
-</xml-fragment>
+</myList>
 -->
 ```
