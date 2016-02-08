@@ -46,15 +46,14 @@ Example 2, advanced mode:
 <!-- if the server responds with code 503, then the "rsp.code" will be 503.-->
 <assert expected="503" actual="${rsp.code}" />
 
-<!-- if the server has no error and responds with the xml string as below, 
- then the "rsp.body" will contain the parsed xml:
+<!-- if the server has no error and responds with the xml string as below:
 <user>
   <firstName>John</firstName>
   <lastName>Carter</lastName>
 </user>
--->
 
-<!-- so that the following assertions will work -->
+ then the "rsp.body" will contain the parsed xml, 
+ and the following assertions will work -->
 <assert expected="John Carter" 
   actual="${rsp.body.user.firstName} ${rsp.body.user.lastName}"/>
 <assert expected="200" actual="${rsp.code}"/>
