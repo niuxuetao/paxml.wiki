@@ -41,8 +41,10 @@ Example 2, advanced mode:
 <!-- this will send a "get" request to the server in advanced mode,
  where the "rsp" constant will be a complex structure -->  
 <rest id="rsp" target="http://server/some/resource" simple="false" />
+
 <!-- if the server responds with code 503, then the "rsp.code" will be 503.-->
 <assert expected="503" actual="${rsp.code}" />
+
 <!-- if the server responds with the xml string as below, 
  then the "rsp.body" will contain the parsed xml:
 <user>
@@ -50,6 +52,7 @@ Example 2, advanced mode:
   <lastName>Carter</lastName>
 </user>
 -->
+
 <!-- so that the following assertion will work -->
 <assert expected="John Carter" 
   actual="${rsp.body.user.firstName} ${rsp.body.user.lastName}"/>
