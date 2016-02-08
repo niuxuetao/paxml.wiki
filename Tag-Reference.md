@@ -110,5 +110,5 @@ For example:
   "lastName":"Smith"
 }
 -->
-<print><toJson value="${myData}"/></print>
+<print><toJson value="${myUser}"/></print>
 ```
