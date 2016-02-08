@@ -6,7 +6,8 @@ Parameters:
 
 * **target**: the url of the REST service
 * **method** (defaults to "get"): the method of the REST service that is supported by the server, could be get/post/delete/put
-* **contentType**: the "Content-Type" header in the request, defaults to "application/json"
+* **headers** : set any custom headers here
+* **contentType**: the "Content-Type" header in the request, defaults to "application/json". This value will overrule the "Content-Type" value set in "headers" parameter if any.
 * **value**: the request body. If it is Paxml data structure, then this tag will automatically serialize the data structure into either xml or json depending on the contentType parameter.
 * **xmlRootTag**: in case automatic request xml serialization happens, the the root tag of the xml request body. Defaults to "request".
 * **xmlRootListItemTag**: in case automatic request xml serialization happens, and the data structure is a list, this determines the list item tag name in the xml.
