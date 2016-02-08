@@ -119,7 +119,7 @@ Parameters:
 * **value**: the xml string
 * **ignoreRootTag** (defaults to false): false to use the xml root tag name as the root part of the resulting data structure, true to not include it.
 
-For example:
+Example:
 ```
 <literal id="myXml"><root><sub>1</sub></root></literal>
 
@@ -128,7 +128,11 @@ For example:
   "sub":"1"
 }
 -->
-<print><toJson><fromXml value="${myXml}" ignoreRootTag="true" /></toJson></print>
+<fromXml id="myData1" value="${myXml}" ignoreRootTag="true" />
+<print><toJson>${myData1}</toJson></print>
+
+<!-- and the following assertion will work -->
+<assert expected="1" actual="${myData1.sub}"/>
 
 <!-- the following will print the parsed data structure as JSON:
 {
@@ -137,5 +141,29 @@ For example:
   }
 }
 -->
-<print><toJson><fromXml value="${myXml}" /></toJson></print>
+<fromXml id="myData2" value="${myXml}" />
+<print><toJson>${myData2}</toJson></print>
+
+<!-- and the following assertion will work-->
+<assert expected="1" actual="${myData2.root.sub}"/>
+```
+## `<fromJson>`
+This will parse JSON string into Paxml data structure.
+
+Parameters:
+* **value**: the JSON string to parse
+
+Example:
+```
+<fromJson id="parsedData">{
+  "stock":[
+    {"name":"stock1", "price":"12.21"},
+    {"name":"stock2", "price":"53.17"} 
+  ]
+}</fromJson>
+<data id="expectedData">
+  <stock name="stock1" price="12.21"/>
+  <stock name="stock2" price="53.17"/>
+</data>
+<assert expected="${expectedData}"  actual="${parsedData}"/>
 ```
