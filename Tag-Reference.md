@@ -17,7 +17,8 @@ Parameters:
 
 Example:
 ```
-<!-- the following tag will send such json string to the server:
+<!-- the following tag will send such json string to the server,
+ and store the response body in constant "rsp":
 {
   "field1":"100",
   "field2":"200"
