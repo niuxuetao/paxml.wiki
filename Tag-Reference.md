@@ -15,7 +15,7 @@ Parameters:
 * **simple** (defaults to true): runs in simple (true) more or in advanced (false) mode. Simple mode means any 4xx or 5xx HTTP response code from server will cause runtime exception hence terminate execution, and the result of running this tag is the response body. Advanced mode means any HTTP response code will not break the execution, and the result of running this tag is a complex structure which contains peoperties: ```.code``` (being the response code), ```.headers``` (being the response headers map), ```.body``` (being the response body).
 * **parseResponse** (defaults to true): true to parse response body into Paxml data structure, false to leave the response body as string.
 
-Example:
+Example 1, simple mode:
 ```
 <!-- the following tag will send the following json string to the server,
  and store the response body in constant "rsp":
@@ -30,8 +30,26 @@ Example:
     <field2>200</field2>
   </value>
 </rest>
-<!-- if the server responses with the this json object {"name":"my name", "age":18}, 
+<!-- if the server responds with code in range between 400 and 599, then the execution will fail immediately. -->
+<!-- if the server responds with the this json object {"name":"my name", "age":18}, 
 then rsp.name refers to "my name" and rsp.age refers to 18 -->
 <assert expected="my name" actual="${rsp.name}"/> 
 <assert expected="18" actual="${rsp.age}"/>
+```
+Example 2, advanced mode:
+```
+<!-- this will send a "get" request to the server in advanced mode,
+ where the "rsp" constant will be a complex structure -->  
+<rest id="rsp" target="http://server/some/resource" simple="false" />
+<!-- if the server responds with code 503, then the "rsp.code" will be 503.-->
+<assert expected="503" actual="${rsp.code}" />
+<!-- if the server responds with the xml string as below, 
+ then the "rsp.body" will contain the parsed xml:
+<user>
+  <firstName>John</firstName>
+  <lastName>Carter</lastName>
+</user>
+-->
+<!-- so that the following assertion will work -->
+<assert expected="John Carter" actual="${rsp.body.user.firstName} ${rsp.body.user.lastName}"/>
 ```
