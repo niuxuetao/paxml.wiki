@@ -17,7 +17,7 @@ Parameters:
 
 Example 1, simple mode:
 ```xml
-<!-- the following tag will send the following json string to the server,
+<!-- the tag below will send the following json string to the server,
  and store the response body in constant "rsp":
 {
   "field1":"100",
