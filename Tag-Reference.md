@@ -32,8 +32,11 @@ Example 1, simple mode:
 </rest>
 <!-- if the server responds with code in range between 400 and 599, 
  then the execution will fail immediately. -->
-<!-- if the server responds with the this json object
- {"name":"my name", "age":18}, 
+<!-- if the server responds with the this json object:
+{
+  "name":"my name", 
+  "age":18
+}, 
 then rsp.name refers to "my name" and rsp.age refers to 18 -->
 <assert expected="my name" actual="${rsp.name}"/> 
 <assert expected="18" actual="${rsp.age}"/>
