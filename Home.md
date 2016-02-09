@@ -1,3 +1,7 @@
+## Prerequisits
+* Java 7+ installed
+* Minimal 1G free memory
+
 ## Install and run Paxml as system command
 
 * Download the latest [release](https://github.com/niuxuetao/paxml/releases) and unpack the file.
