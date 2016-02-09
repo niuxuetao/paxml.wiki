@@ -3,7 +3,7 @@
 * Download the latest [release](https://github.com/niuxuetao/paxml/releases) and unpack the file.
 * Set system environment variable PAXML_HOME to the folder that contains paxml.sh and paxml.bat
 * Add PAXML_HOME into PATH enironment variable so that the `paxml` command is available from any location.
-* To run a Paxml file, put the file name (without the .xml extension) after the paxml command. The given file will be searched from the current directory including all subfolders, and then the file will run. For example:
+* To run a Paxml file, put the file name (without the .xml extension) after the paxml command. The given file will be searched from the current directory including all subfolders, and then the file will be run. For example:
 ```bash
 paxml MyScenarioFile
 ```
