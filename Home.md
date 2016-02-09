@@ -2,7 +2,7 @@ Welcome to the Paxml wiki!
 
 To use this project as maven dependency:
 
-```
+```xml
 <dependency>
 	<groupId>org.paxml</groupId>
 	<artifactId>paxml-all</artifactId>
