@@ -8,7 +8,7 @@ Parameters:
 * **headers** : set any custom headers with a map
 * **contentType** (defaults to "application/json"): the "Content-Type" header in the request. This value will overrule the "Content-Type" value set in "headers" parameter if any.
 * **value**: the request body. If it is Paxml data structure, then this tag will automatically use the xml or json string representation depending on the contentType parameter.
-* **xmlRootTag** (defaults to "request"): in case automatic request xml serialization happens, the the root tag of the xml request body..
+* **xmlRootTag** (defaults to "request"): in case automatic request xml serialization happens, the the root tag of the xml request body.
 * **xmlRootListItemTag**: in case automatic request xml serialization happens, and the data structure is a list, this determines the list item tag name in the xml.
 * **username**: the username of HTTP-basic-auth
 * **password**: the password of HTTP-basic-auth
