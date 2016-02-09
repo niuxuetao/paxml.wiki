@@ -82,7 +82,9 @@ Example 1:
 ```
 Example 2:
 ```xml
-<print><toXml value="${util.list(1,2,3)}" rootListItemTag="num" rootTag="myList" /></print>
+<print>
+  <toXml value="${util.list(1,2,3)}" rootListItemTag="num" rootTag="myList" />
+</print>
 <!-- the above will print:
 <myList>
   <num>1</num>
@@ -164,6 +166,7 @@ Example:
   <stock name="stock1" price="12.21"/>
   <stock name="stock2" price="53.17"/>
 </data>
-<!-- the following assertion will work because the two structures are the same -->
+<!-- the following assertion will work
+ because the two structures are the same -->
 <assert expected="${expectedData}"  actual="${parsedData}"/>
 ```
