@@ -12,4 +12,4 @@
 paxml MyScenarioFile
 ```
 ## Use Paxml in your project
-You could let Paxml drive your system test logic, e.g. command web browsers and check the content within. You would need to take Paxml artifacts as your project dependency. Please find the details of the dependency info at http://mvnrepository.com/artifact/org.paxml/paxml-all
+You could let Paxml manage your system test, e.g. read from test plan, drive web browsers and check the content within, as well as automating test report generation. You would need to take Paxml artifacts as your project dependency. Please find the details of the dependency info at http://mvnrepository.com/artifact/org.paxml/paxml-all
