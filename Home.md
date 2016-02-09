@@ -1,6 +1,6 @@
 ## Install and run Paxml as system command
 
-* Download the latest release (zip or tar.gz file) and unpack the file.
+* Download the latest [release](https://github.com/niuxuetao/paxml/releases) and unpack the file.
 * Set system environment variable PAXML_HOME to the folder that contains paxml.sh and paxml.bat
 * Add PAXML_HOME into PATH enironment variable so that the `paxml` command is available from any location.
 * To execute a Paxml scenario or plan file, put the file name (without the .xml extension) after the paxml command, then the given file will be searched from the current directory including all subfolders. For example:
