@@ -11,6 +11,5 @@
 ```bash
 paxml MyScenarioFile
 ```
-## Use Paxml as your project dependency
-
-Find out the dependency info at http://mvnrepository.com/artifact/org.paxml/paxml-all
+## Use Paxml as part of your project
+You could let Paxml drive your system test logic (e.g. command web browsers and check the content within) or automate your build procss with Paxml. In any case, you would need to take Paxml artifacts as your project dependency. Please find out the dependency info at http://mvnrepository.com/artifact/org.paxml/paxml-all
