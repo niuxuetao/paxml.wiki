@@ -38,7 +38,7 @@ then rsp.name refers to "my name" and rsp.age refers to 18 -->
 <assert expected="18" actual="${rsp.age}"/>
 ```
 Example 2, advanced mode:
-```
+```xml
 <!-- this will send a "get" request to the server in advanced mode,
  where the "rsp" constant will be a complex structure -->  
 <rest id="rsp" target="http://server/some/resource" simple="false" />
