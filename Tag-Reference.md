@@ -16,7 +16,7 @@ Parameters:
 * **parseResponse** (defaults to true): true to parse response body into Paxml data structure, false to leave the response body as string.
 
 Example 1, simple mode:
-```
+```xml
 <!-- the following tag will send the following json string to the server,
  and store the response body in constant "rsp":
 {
@@ -68,7 +68,7 @@ Parameters:
 * **rootListItemTag** (defaults to "item"): in case the "value" parameter refers to a list structure, this specifies the tag name of the list items
 
 Example 1:
-```
+```xml
 <bankUser id="d1" role="admin">
   <name>username1</name>
   <birthdate year="1991" month="10" date="1" />
@@ -81,7 +81,7 @@ Example 1:
 </bankUser> -->
 ```
 Example 2:
-```
+```xml
 <print><toXml value="${util.list(1,2,3)}" rootListItemTag="num" rootTag="myList" /></print>
 <!-- the above will print:
 <myList>
@@ -98,7 +98,7 @@ Parameters:
 * **value** : the data structure to get create JSON string from.
 
 For example:
-```
+```xml
 <data id="myUser">
   <firstName>John</firstName>
   <lastName>Smith</lastName>
@@ -119,7 +119,7 @@ Parameters:
 * **ignoreRootTag** (defaults to false): false to use the xml root tag name as the root part of the resulting data structure, true to not include it.
 
 Example:
-```
+```xml
 <literal id="myXml"><root><sub>1</sub></root></literal>
 
 <!-- the following will print the parsed data structure as JSON:
@@ -153,7 +153,7 @@ Parameters:
 * **value**: the JSON string to parse
 
 Example:
-```
+```xml
 <fromJson id="parsedData">{
   "stock":[
     {"name":"stock1", "price":"12.21"},
