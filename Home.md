@@ -1,6 +1,6 @@
 ## Prerequisits
 * Java 7+ installed
-* Minimal 1G free memory
+* Minimal 512M free memory
 
 ## Install and run Paxml as system command
 
