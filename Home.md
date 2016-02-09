@@ -1,6 +1,10 @@
-Welcome to the Paxml wiki!
+# Install Paxml as system command
 
-To use this project as maven dependency:
+* Download the latest release (zip or tar.gz file) and unpack the file.
+* Set system environment variable PAXML_HOME to the folder that contains paxml.sh and paxml.bat
+* Add PAXML_HOME into PATH enironment variable so that the `paxml` command is available from any location
+
+# Use Paxml as maven dependency:
 
 ```xml
 <dependency>
@@ -9,8 +13,3 @@ To use this project as maven dependency:
 	<version>2.0.2</version>
 </dependency>
 ```
-
-To use the executable directly as system command:
-* Download the latest release (zip or tar.gz file) and unpack the file.
-* Set system environment variable PAXML_HOME to the folder that contains paxml.sh and paxml.bat
-* Add PAXML_HOME into PATH enironment variable so that the `paxml` command is available from any location
