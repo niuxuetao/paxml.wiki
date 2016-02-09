@@ -7,9 +7,9 @@ Parameters:
 * **method** (defaults to "get"): the method of the REST service that is supported by the server, could be get/post/delete/put
 * **headers** : set any custom headers with a map
 * **contentType** (defaults to "application/json"): the "Content-Type" header in the request. This value will overrule the "Content-Type" value set in "headers" parameter if any.
-* **value**: the request body. If it is Paxml data structure, then this tag will automatically use the xml or json string representation depending on the contentType parameter.
-* **xmlRootTag** (defaults to "request"): in case automatic request xml serialization happens, the the root tag of the xml request body.
-* **xmlRootListItemTag**: in case automatic request xml serialization happens, and the data structure is a list, this determines the list item tag name in the xml.
+* **value**: the request body. If it is Paxml data structure, then this tag will automatically generate and use the xml or json string representation depending on the contentType parameter.
+* **xmlRootTag** (defaults to "request"): in case the request body is generated from data structure, this specifies the the root tag of the xml request body.
+* **xmlRootListItemTag**: in case the request body is generated from data structure and the data structure is a list, this specifies the list item tag name in the xml. Similar to the rootListItemTag parameter for the toXml tag.
 * **username**: the username of HTTP-basic-auth
 * **password**: the password of HTTP-basic-auth
 * **simple** (defaults to true): runs in simple (true) more or in advanced (false) mode. Simple mode means any 4xx or 5xx HTTP response code from server will cause runtime exception hence terminate execution, and the result of running this tag is the response body. Advanced mode means any HTTP response code will not break the execution, and the result of running this tag is a complex structure which contains peoperties: `.code` (being the response code), `.headers` (being the response headers map), `.body` (being the response body).
