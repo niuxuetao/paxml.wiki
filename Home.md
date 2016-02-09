@@ -1,10 +1,10 @@
-# Install Paxml as system command
+## Install Paxml as system command
 
 * Download the latest release (zip or tar.gz file) and unpack the file.
 * Set system environment variable PAXML_HOME to the folder that contains paxml.sh and paxml.bat
 * Add PAXML_HOME into PATH enironment variable so that the `paxml` command is available from any location
 
-# Use Paxml as maven dependency:
+## Use Paxml as maven dependency
 
 ```xml
 <dependency>
